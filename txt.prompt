@@ -5,7 +5,7 @@
 # some prompt ideas:
 # use "explore parallels" with each role.
 
-if ! (($#))
+if [[ $* =~ "-h" ]]
 then
     echo "commands: "
     echo ""
@@ -121,7 +121,8 @@ tone="$(array.pick TONES)"
 style="$(array.pick STYLES)"
 postcharacter="$(array.pick POSTFIXCHARACTER)"
 precharacter="$(array.pick PREFIXCHARACTER)"
-styleandtone="speaking in $tone tone and $style style"
+styleandtone="in $tone tone and $style style,\n"
+styleandtone+="giving analogies from your own background where applicable.\n"
 command="$1"
 output="You are $role,\n"
 output+="$styleandtone.\n"
@@ -146,7 +147,8 @@ case "$command" in
 	style2="$(array.pick STYLES)"
 	output="Imagine $role1 and $role2 in a $@.\n"
 	output+="The first character is speaking in $tone1 tone and $style1 style.\n"
-	output+="The second character is speaking in $tone2 tone and $style2 style."	
+	output+="The second character is speaking in $tone2 tone and $style2 style.\n"
+	output+="Each one of them is drawing parallels with their own backgrounds\n."
 	;;
     # answer)
     # 	output="Answer like $output"
@@ -156,6 +158,7 @@ case "$command" in
 	output+="Analyze the technical and conceptual accuracy of the following text,\n"
 	output+="highlighting and explaining any inaccuracies,\n"
         output+="inconsistencies or ambiguities, "
+	output+="Find analogies from your own background\n."
 	;;
 
     interview)
@@ -494,7 +497,8 @@ case "$command" in
 	output+="offering a different, counter-perspective,\n"
 	output+="drawing parallels from your own experience.\n"
 	output+="Your claims must be factual and legitimate,\n"
-	output+="or at least based on reasonable speculation.\n"	
+	output+="or at least based on reasonable speculation.\n"
+	output+="Find analogies from your own background\n."	
 	;;
 
 
@@ -504,7 +508,9 @@ case "$command" in
 	output+="logical fallacies and flaws,\n"
 	output+="or weaknesses in the reasoning, offering critical and rhetorical analysis.\n"
 	output+="Offer counter-arguments, ask critical, socractic questions challenging the claims.\n"
-	output+="Try to draw from your own experience as the character I asked you to play.\n"
+	output+="Try to find analogies from the experience and background\n"
+	output+="of the character I asked you to play.\n"
+
 	;;
 
 
@@ -584,6 +590,7 @@ case "$command" in
 	output+="To make the text more interesting,\n"
 	output+="you'll impersonate $role,\n"
 	output+="$styleandtone.\n"
+	output+="Find analogies from your this role's background\n."	
 	;;
 
 
