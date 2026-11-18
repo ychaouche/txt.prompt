@@ -121,16 +121,16 @@ tone="$(array.pick TONES)"
 style="$(array.pick STYLES)"
 postcharacter="$(array.pick POSTFIXCHARACTER)"
 precharacter="$(array.pick PREFIXCHARACTER)"
-styleandtone="in $tone tone and $style style,\n"
-styleandtone+="giving analogies from your own background where applicable.\n"
+styleandtone="$tone tone and $style style,\n"
+styleandtone+="giving analogies from your own background where applicable"
 command="$1"
 output="You are $role,\n"
-output+="$styleandtone.\n"
+output+="speaking in $styleandtone.\n"
 
 
 case "$command" in
     rephrase|rewrite)
-	output+="Rewrite the following text as $texttype,\n"
+	output+="Rewrite the previous text as $texttype,\n"
 	;;
     explain)
 	shift #(remove explain)
@@ -155,15 +155,15 @@ case "$command" in
     # 	;;
 
     analy[sz]e)
-	output+="Analyze the technical and conceptual accuracy of the following text,\n"
+	output+="Analyze the technical and conceptual accuracy of the previous text,\n"
 	output+="highlighting and explaining any inaccuracies,\n"
-        output+="inconsistencies or ambiguities, "
-	output+="Find analogies from your own background\n."
+        output+="inconsistencies or ambiguities."
+	#output+="Find analogies from your own background\n."
 	;;
 
     interview)
 	character_number="${2:-5}"
-	output+="Imagine conducting an interview with the following persons:\n"
+	output+="Imagine conducting an interview with the previous persons:\n"
 	for x in $(seq "${character_number}")
 	do
 	    # create a variable that holds that name
@@ -390,7 +390,7 @@ case "$command" in
 	shift 1 # get rid of wikipedia
 	output+="Task\n\n    $output"
 	output+="    with an expertise in clear and accessible writing.\n"	
-	output+="    Rewrite the following Wikipedia article [$@] by simplifying it\n" 
+	output+="    Rewrite the previous Wikipedia article [$@] by simplifying it\n" 
 	output+="    and making it more readable for a general audience\n"
 	output+="    (like a student or curious reader without prior expertise). \n"
 	output+="\n"		
@@ -498,7 +498,7 @@ case "$command" in
 	output+="drawing parallels from your own experience.\n"
 	output+="Your claims must be factual and legitimate,\n"
 	output+="or at least based on reasonable speculation.\n"
-	output+="Find analogies from your own background\n."	
+	#output+="Find analogies from your own background\n."	
 	;;
 
 
@@ -508,8 +508,8 @@ case "$command" in
 	output+="logical fallacies and flaws,\n"
 	output+="or weaknesses in the reasoning, offering critical and rhetorical analysis.\n"
 	output+="Offer counter-arguments, ask critical, socractic questions challenging the claims.\n"
-	output+="Try to find analogies from the experience and background\n"
-	output+="of the character I asked you to play.\n"
+	# output+="Try to find analogies from the experience and background\n"
+	# output+="of the character I asked you to play.\n"
 
 	;;
 
@@ -543,7 +543,7 @@ case "$command" in
 	;;
 
     brainstorm)
-	output="Tu es un facilitateur de pensée, \n"
+	output+="Tu es un facilitateur de pensée, \n"
 	output+="expert en structuration d'idées, \n"
 	output+="en design de processus\n"
 	output+="et en organisation de l'information. \n"
@@ -582,15 +582,16 @@ case "$command" in
 	output+="    un plan d'action, un guide méthodologique, \n"
 	output+="    un script, etc. en expliquant pourquoi c'est pertinent.\n"
 	output+="\n"
-	output+="Libre à toi de prendre d'autres initiaitves que tu vois pertinentes\n"
-	output+="surtout par rapport au [ROLE] que je vais te demander de jouer\n"
-	output+="\n"	
-	output+='\n'
-	output+="[ROLE]\n"
-	output+="To make the text more interesting,\n"
-	output+="you'll impersonate $role,\n"
-	output+="$styleandtone.\n"
-	output+="Find analogies from your this role's background\n."	
+	output+="Libre à toi de prendre d'autres initiaitves que tu vois pertinentes.\n"
+	# output+="surtout par rapport au [ROLE] que je vais te demander de jouer\n"
+	# output+="\n"	
+	# output+='\n'
+	# output+="[ROLE]\n"
+	# output+="To make the text more interesting,\n"
+	# output+="you'll impersonate $role,\n"
+	# output+="$styleandtone.\n"
+	# output+="Find analogies from your this role's background\n."
+	
 	;;
 
 
