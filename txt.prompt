@@ -214,7 +214,7 @@ case "$command" in
 	output+="Mention your favorite scene.\n"
 	output+="Try to find different levels of meaning (litteral, symbolic and allegorical) to the movie title as well as its different possible interpretations.\n"
 	output+="Start with a synopsis,\n"
-	output+="and a layout the overall plot.\n"	
+	output+="and a layout of the overall plot.\n"	
 	output+="Mention key or pivotal moments\n"
 	output+="and plot twists.\n"
 	output+="Describe characters with psychological depth.\n"
