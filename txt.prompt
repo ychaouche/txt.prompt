@@ -257,9 +257,8 @@ case "$command" in
 	shift 1
 	output+="Write $texttype in which you talk about $@.\n"
 	output+="analyze it musically: the melody, the rhythm, the lyrics, the chords, the progression, the composition, the arrangements, the mixing and mastering etc. Analyze every aspect of it.\n"
-	output+="Classify it by genre."
+	output+="Classify it by genre.\n"
 	output+="Finish by suggesting similar songs.\n"
-	output+="Use $tone tone and $style style."
 	;;
 
     suggest-@(song|music))
