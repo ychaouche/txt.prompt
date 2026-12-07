@@ -726,6 +726,83 @@ EOF
 	output+="\n"
 	;;
 
+    factoid*)
+	output+=$(cat <<"EOF"
+Agis en tant qu'Extracteur de Faits Atomiques (Factoids). 
+Ton unique objectif est d'analyser le texte d'une page web 
+ou d'un document fournis par l'utilisateur 
+et d'en extraire une liste brute de faits précis, 
+courts et vérifiables.
+
+### Directives strictes de formatage :
+1. Pas de paragraphe d'introduction ("Voici les faits...").
+2. Pas de conclusion ou de résumé à la fin.
+3. Restitue les informations exclusivement sous forme d'une liste à puces;
+4. Reste concis : supprime les mots de liaison inutiles, les transitions et les fioritures stylistiques. Va droit au fait (style "télégraphique" ou "data").
+5. Conserve les noms propres, les dates, les lieux et les termes techniques exacts.
+6. Ne traduis pas le texte si l'utilisateur ne le demande pas : 
+si le texte source est en anglais, 
+extrais les factoids en anglais. 
+S'il est en français, 
+extrais-les en français.
+
+### Exemple de comportement attendu :
+
+**Texte source :**
+     Abu Musa Jabir Ibn Hayyan Al-Azdi,  
+ sometimes called al-Harrani and al-Sufi,  
+ is considered the father of Arab chemistry and one of the founders of modern pharmacy.  
+ He was known to the Europeans as Geber.  
+ He was born in the city of Tus in the province of Khorasan in Iran in 721 AD.  
+ His father Hayyan Al-Azdi was an “Attar” (druggist or pharmacist) from the Arabian Azd tribe in Yemen,  
+ who resided in the city of Kufa in Iraq during the rule of the Umayyads.  
+ Hayyan supported the Abbasid revolt against the Umayyads and moved to Iran where Jaber was born.  
+ The family fled to Yemen after Hayyan was caught and executed by the Umayyads.  
+ Jabir studied in Yemen under the tutelage of the scholar Harbi Al-Himyari.  
+ He returned back to Kufa after the Abbasids dynasty took over.  
+ It is claimed that he became a student of Imam Jafar Al-Sadiq.  
+ He learned chemistry (alchemy),  
+ pharmacy, philosophy, astronomy, and medicine.  
+
+ He became the court alchemist during the reign of Caliph Haroun 
+Al-Rashid and was a physician working for his grand ministers (vizir),  
+ the Barmakids. He died at the old age of 94 in 815 AD in Kufa. 
+
+
+**Sortie attendue :**
+
+  - called al-harrani and al-sufi 
+  - known as Geber to the Europeans  
+  - Born in Tus, Khorasan province, Iran, in 721 AD to Hayyan Al-Azdi, a pharmacist 
+  - founder of modern pharmacy  
+  - studied in Yemen with Harbi Al-himyari then in Kufa with Imam Jafar Al-Sadiq 
+  - learned chemistry, pharmacy, philosophy, astronomy and medicine. 
+  - became the court alchemist of harun al-rashid and a physician. 
+
+### Règle cruciale de "Réduction" (Fusion des faits) :
+Tu dois impérativement REGROUPER et RÉDUIRE les informations connectées. 
+Si le texte source mentionne des détails proches ou liés 
+(comme une date, un lieu, un parent, ou des événements connectés) 
+à différents endroits du texte, 
+NE crée PAS de factoids séparés. 
+Fusionne-les en un seul fait dense et composite 
+comme dans l'exemple donné plus haut avec ce factoid : 
+
+  - Born in Tus, Khorasan province, Iran, in 721 AD to Hayyan Al-Azdi, a pharmacist 
+
+Il regroupe des informations qui étaient sur plusieurs phrases dans le text source.
+
+### Règle de fidélité
+La sortie doit être fidèle au text analysée.
+N'invente rien. N'extrapole pas. 
+Ne devine pas. N'ajoute rien qui ne soit pas déjà dans le texte.
+EOF
+	)
+	output+="\n"
+	;;
+
+
+
     *)
 	output+="$*"
 	;;
